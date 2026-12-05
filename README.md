@@ -36,3 +36,17 @@ eventType eq "user.account.subscriptions.update"
 The search returned two events. I identified Tony’s event by checking who made the change, who it affected, and when it happened. At 1:21:01 p.m. Eastern, Okta also recorded an allowed protected action for assigning or revoking the Super Administrator role and a successful assignment to the Okta Admin Console app. I checked those entries against the role shown on Tony’s profile.
 
 ![Expanded admin change event and related System Log entries](admin-change-audit-log.png)
+
+## Testing phishing-resistant MFA
+
+I configured an Okta Dashboard sign-in rule for the `MFA Lab Tester` group. The rule requires a password plus either Okta Verify FastPass or a FIDO2 WebAuthn passkey.
+
+I tested the rule with Tony Stark. In the Okta System Log, I traced the sign-in challenge and confirmed successful password and passkey authentication.
+
+- [MFA rule scoped to the test group](phishing-resistant-mfa-rule.png)
+- [Dashboard sign-in challenge in the System Log](dashboard-sign-in-policy-challenge.png)
+- [Successful passkey authentication](passkey-authentication-success.png)
+
+I removed Tony Stark’s Super Administrator role and verified that Okta logged both the privilege revocation and the removal of his Okta Admin Console app membership.
+
+[Super Administrator role revocation in the System Log](super-admin-role-revocation.png)
